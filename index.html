@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator - Modern & Animated</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1rem;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: slideInLeft 0.6s ease-out both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        input, select {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+
+        select {
+            cursor: pointer;
+            padding: 12px 15px;
+        }
+
+        .unit-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .unit-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: #f9f9f9;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .unit-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .unit-btn:hover {
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out 0.6s both;
+        }
+
+        .btn-calculate {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-reset {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-reset:hover {
+            background: #e0e0e0;
+            border-color: #bbb;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            display: none;
+            animation: resultSlideDown 0.5s ease-out forwards;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        @keyframes resultSlideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-bmi {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .result-category {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 15px 0;
+            animation: slideInUp 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-message {
+            font-size: 1rem;
+            margin: 15px 0;
+            line-height: 1.6;
+            animation: slideInUp 0.6s ease-out 0.3s both;
+        }
+
+        .result-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            font-size: 0.9rem;
+            animation: slideInUp 0.6s ease-out 0.4s both;
+        }
+
+        .result.underweight {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .result.normal {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+        }
+
+        .result.overweight {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .result.obese {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff4757 100%);
+            color: white;
+        }
+
+        .result-chart {
+            width: 100%;
+            height: 200px;
+            margin-top: 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding-bottom: 10px;
+            animation: barGrow 0.6s ease-out;
+            height: 20%;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes barGrow {
+            from {
+                height: 0;
+            }
+        }
+
+        .chart-bar.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            animation: barGrowActive 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: none;
+        }
+
+        @keyframes barGrowActive {
+            from {
+                height: 0;
+            }
+            to {
+                height: 100%;
+            }
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .result-bmi {
+                font-size: 2.5rem;
+            }
+
+            .result-category {
+                font-size: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">⚖️</div>
+            <h1>BMI Calculator</h1>
+            <p>Know Your Health Status</p>
+        </div>
+
+        <form id="bmiForm">
+            <!-- Unit Selection -->
+            <div class="form-group">
+                <label>Select Unit System</label>
+                <div class="unit-selector">
+                    <button type="button" class="unit-btn active" data-unit="metric">
+                        Metric (kg, cm)
+                    </button>
+                    <button type="button" class="unit-btn" data-unit="imperial">
+                        Imperial (lb, ft/in)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Age Input -->
+            <div class="form-group">
+                <label for="age">Age (years)</label>
+                <input type="number" id="age" min="1" max="120" placeholder="Enter your age" required>
+                <div class="error" id="ageError"></div>
+            </div>
+
+            <!-- Height Input -->
+            <div class="form-group">
+                <label>Height</label>
+                <div class="input-wrapper">
+                    <input type="number" id="height" min="0" step="0.01" placeholder="Height" required>
+                    <select id="heightUnit">
+                        <option value="cm">cm</option>
+                        <option value="m">m</option>
+                    </select>
+                </div>
+                <div class="error" id="heightError"></div>
+            </div>
+
+            <!-- Weight Input -->
+            <div class="form-group">
+                <label>Weight</label>
+                <div class="input-wrapper">
+                    <input type="number" id="weight" min="0" step="0.1" placeholder="Weight" required>
+                    <select id="weightUnit">
+                        <option value="kg">kg</option>
+                        <option value="lb">lb</option>
+                    </select>
+                </div>
+                <div class="error" id="weightError"></div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+                <button type="submit" class="btn-calculate">Calculate BMI</button>
+                <button type="reset" class="btn-reset">Reset</button>
+            </div>
+        </form>
+
+        <!-- Result -->
+        <div id="result" class="result">
+            <div class="icon" id="resultIcon"></div>
+            <div class="result-bmi" id="bmiValue">0</div>
+            <div class="result-category" id="bmiCategory">Category</div>
+            <div class="result-message" id="bmiMessage">Message</div>
+            
+            <!-- BMI Category Chart -->
+            <div class="result-chart">
+                <div class="chart-bar" id="bar1">
+                    <span>Underweight<br>&lt;18.5</span>
+                </div>
+                <div class="chart-bar" id="bar2">
+                    <span>Normal<br>18.5-24.9</span>
+                </div>
+                <div class="chart-bar" id="bar3">
+                    <span>Overweight<br>25-29.9</span>
+                </div>
+                <div class="chart-bar" id="bar4">
+                    <span>Obese<br>≥30</span>
+                </div>
+            </div>
+
+            <div class="result-info">
+                <p><strong>Health Recommendation:</strong></p>
+                <p id="recommendation"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUnit = 'metric';
+
+        // Unit System Selection
+        document.querySelectorAll('.unit-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentUnit = this.dataset.unit;
+
+                // Update unit labels
+                if (currentUnit === 'metric') {
+                    document.getElementById('heightUnit').innerHTML = '<option value="cm">cm</option><option value="m">m</option>';
+                    document.getElementById('weightUnit').innerHTML = '<option value="kg">kg</option>';
+                } else {
+                    document.getElementById('heightUnit').innerHTML = '<option value="ft">ft</option><option value="in">in</option>';
+                    document.getElementById('weightUnit').innerHTML = '<option value="lb">lb</option>';
+                }
+
+                // Clear previous results
+                document.getElementById('result').classList.remove('show');
+                clearErrors();
+            });
+        });
+
+        // Form Submission
+        document.getElementById('bmiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateBMI();
+        });
+
+        // Reset form
+        document.getElementById('bmiForm').addEventListener('reset', function() {
+            setTimeout(() => {
+                document.getElementById('result').classList.remove('show');
+                clearErrors();
+            }, 100);
+        });
+
+        function clearErrors() {
+            document.querySelectorAll('.error').forEach(error => {
+                error.classList.remove('show');
+                error.textContent = '';
+            });
+        }
+
+        function validateInputs() {
+            clearErrors();
+            let isValid = true;
+
+            const age = parseFloat(document.getElementById('age').value);
+            if (!age || age < 1 || age > 120) {
+                showError('ageError', 'Please enter a valid age (1-120)');
+                isValid = false;
+            }
+
+            const height = parseFloat(document.getElementById('height').value);
+            if (!height || height <= 0) {
+                showError('heightError', 'Please enter a valid height');
+                isValid = false;
+            }
+
+            const weight = parseFloat(document.getElementById('weight').value);
+            if (!weight || weight <= 0) {
+                showError('weightError', 'Please enter a valid weight');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function calculateBMI() {
+            if (!validateInputs()) {
+                document.getElementById('result').classList.remove('show');
+                return;
+            }
+
+            let height = parseFloat(document.getElementById('height').value);
+            let weight = parseFloat(document.getElementById('weight').value);
+            const heightUnit = document.getElementById('heightUnit').value;
+            const weightUnit = document.getElementById('weightUnit').value;
+
+            // Convert to metric (cm and kg)
+            if (heightUnit === 'm') {
+                height = height * 100;
+            } else if (heightUnit === 'ft') {
+                height = height * 30.48;
+            } else if (heightUnit === 'in') {
+                height = height * 2.54;
+            }
+
+            if (weightUnit === 'lb') {
+                weight = weight * 0.453592;
+            }
+
+            // Calculate BMI: weight (kg) / (height (m))^2
+            const heightInMeters = height / 100;
+            const bmi = weight / (heightInMeters * heightInMeters);
+
+            displayResult(bmi);
+        }
+
+        function displayResult(bmi) {
+            const resultElement = document.getElementById('result');
+            const bmiValue = bmi.toFixed(1);
+            
+            document.getElementById('bmiValue').textContent = bmiValue;
+
+            let category = '';
+            let categoryClass = '';
+            let message = '';
+            let recommendation = '';
+            let icon = '';
+            let activeBar = '';
+
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                categoryClass = 'underweight';
+                message = 'Your BMI indicates you are underweight. Consider consulting a nutritionist for a balanced diet plan.';
+                recommendation = 'Increase calorie intake with healthy foods like nuts, avocados, and protein-rich meals. Exercise regularly to build muscle.';
+                icon = '😐';
+                activeBar = 'bar1';
+            } else if (bmi < 25) {
+                category = 'Normal Weight';
+                categoryClass = 'normal';
+                message = 'Great! Your BMI is within the healthy range. Keep up the good work!';
+                recommendation = 'Maintain your current lifestyle with regular exercise and a balanced diet. Continue with 150 minutes of moderate activity per week.';
+                icon = '😊';
+                activeBar = 'bar2';
+            } else if (bmi < 30) {
+                category = 'Overweight';
+                categoryClass = 'overweight';
+                message = 'Your BMI indicates you are overweight. Consider lifestyle modifications.';
+                recommendation = 'Reduce calorie intake moderately, increase physical activity to at least 300 minutes per week, and focus on portion control.';
+                icon = '😕';
+                activeBar = 'bar3';
+            } else {
+                category = 'Obese';
+                categoryClass = 'obese';
+                message = 'Your BMI indicates obesity. Consult with a healthcare professional.';
+                recommendation = 'Seek guidance from a doctor or registered dietitian for a personalized weight management program. Gradual weight loss is recommended.';
+                icon = '😟';
+                activeBar = 'bar4';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('bmiCategory').textContent = category;
+            document.getElementById('bmiMessage').textContent = message;
+            document.getElementById('recommendation').textContent = recommendation;
+
+            // Remove all category classes
+            resultElement.classList.remove('underweight', 'normal', 'overweight', 'obese');
+            // Add the new category class
+            resultElement.classList.add(categoryClass);
+
+            // Update chart bars
+            document.getElementById('bar1').classList.remove('active');
+            document.getElementById('bar2').classList.remove('active');
+            document.getElementById('bar3').classList.remove('active');
+            document.getElementById('bar4').classList.remove('active');
+            document.getElementById(activeBar).classList.add('active');
+
+            resultElement.classList.add('show');
+        }
+
+        // Initialize with metric unit
+        document.querySelector('[data-unit="metric"]').click();
+    </script>
+</body>
+</html>
